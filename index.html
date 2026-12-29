@@ -1,17 +1,3 @@
-Here's the revised file. The main issues I fixed are below, followed by the code.
-
-- **Shadows:** The shadow camera bounds were changed without `updateProjectionMatrix()`, so shadows only covered about 10 units around the player.
-- **Nitro gauge:** Its width and scale were overwritten every frame, so it never showed the real nitro level.
-- **Missing effects:** Drifting smoke was never spawned, and the nitro flames and brake lights never changed, although the intro promises them.
-- **Input:** Holding F toggled the car on every key-repeat, and keys stayed stuck after switching windows.
-- **Performance:** Eight SpotLights were added to the scene, which adds shader cost to every material even at zero intensity. There is now one shared headlight.
-- **Rendering:** Stacked ground planes at the same height z-fought, and the lane markings were a single mark instead of dashed lines along the roads.
-- **World:** The "waves" were a bobbing plane, and the foam sat on the sand. The player and cars could also walk or drive onto open water.
-- **Other:** Camera follow spun the long way around after angle wrap-around, pedestrians walked through buildings, and the Menu button left the car running.
-
-Left out: bloom, depth of field, and motion blur, which are costly on mobile GPUs and don't fit this single-file WebGL setup. Grading is handled by ACES tone mapping and the CSS vignette.
-
-```html
 <!doctype html>
 <html lang="en">
 <head>
